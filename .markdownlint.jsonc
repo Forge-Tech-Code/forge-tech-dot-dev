@@ -1,0 +1,10 @@
+{
+  // Markdown lint rules for content/ — tuned for Hugo prose so it flags real
+  // issues without nagging about wrapping or theme shortcodes.
+  "default": true,
+  "MD013": false,   // line-length: prose is written in long paragraphs
+  "MD033": false,   // inline HTML: used by figure/gallery/admonition shortcodes
+  "MD041": false,   // first line heading: content leads with a paragraph
+  "MD024": { "siblings_only": true }, // duplicate headings ok across sections
+  "MD025": { "front_matter_title": "" } // title lives in front matter
+}

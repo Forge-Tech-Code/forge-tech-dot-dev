@@ -1,0 +1,11 @@
+# htmltest — validates the built site in ./public
+# Focus on internal correctness; external URLs are skipped to avoid CI flakiness.
+DirectoryPath: "public"
+CheckInternal: true
+CheckInternalHash: true
+CheckMailto: true
+CheckExternal: false
+IgnoreInternalEmptyHash: true
+IgnoreAltMissing: false
+EnforceHTTPS: false
+IgnoreDirectoryMissingTrailingSlash: true

@@ -8,7 +8,6 @@ authorLink: "Adam-Miranda-Artizada"
 
 toc: true
 scrolltotop: true
-siteNoIndex: true
 tags: 
   - "beginning"
 ---

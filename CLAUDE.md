@@ -1,0 +1,68 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+The marketing/blog site for **forge-tech.dev**, a solo tech-consulting business (custom software, IT consulting, automation, support). It is a **Hugo static site** built on the **hermit-v2** theme (a minimal single-column blog theme), served in three languages (en / de / hr) with English as default.
+
+## Commands
+
+Hugo is not installed in this environment by default — install the **extended** build (Dart Sass is required because SCSS is compiled at build time). CI pins Hugo `0.147.5`; a newer local Hugo works but emits deprecation warnings for APIs the theme (and this repo's overrides) still use — those are harmless against the pinned CI version.
+
+```bash
+hugo server -D              # local dev server with drafts, live reload → localhost:1313
+hugo server                 # dev server without drafts
+hugo --gc --minify          # production build → ./public (matches CI)
+hugo new content posts/my-post.md   # scaffold a post from archetypes/posts.md
+```
+
+**PR checks** (`.github/workflows/ci.yaml`, mirror these locally before pushing):
+```bash
+hugo --gc --minify --baseURL "https://forge-tech.dev/"   # must build clean
+npx markdownlint-cli2 "content/**/*.md"                  # config: .markdownlint.jsonc
+htmltest -c .htmltest.yml                                # link/asset check against ./public (build first)
+```
+There is no `package.json`; markdownlint runs via `npx`, htmltest via its GitHub action.
+
+## Deployment & CI
+
+- `.github/workflows/hugo.yaml` (deploy) builds with Hugo extended + Dart Sass and publishes `./public` to **GitHub Pages** on every push to `main` (or manual dispatch). `TZ=Europe/Vienna`.
+- `.github/workflows/ci.yaml` (validation) runs on **pull requests** and non-`main` pushes: markdownlint → Hugo build → htmltest. Keep it green before merging.
+- Actual git `origin` is **GitHub** (`Forge-Tech-Code/forge-tech.dev`) despite the `git.doopnet.cloud` repo path. There is a `.tofu/` OpenTofu/Terraform setup referenced in `.gitignore` (not committed) — infra lives outside this repo.
+
+## Architecture & layout resolution
+
+Hugo resolves a template from the repo-root `layouts/` first, then falls back to `themes/hermit-v2/layouts/`. **The theme is vendored** (committed files under `themes/hermit-v2/`, *not* a git submodule — there is no `.gitmodules`). Don't hand-edit files under `themes/`; to customize a template, add/override it in root `layouts/`.
+
+Root `layouts/` contains **only genuine overrides** (everything else is inherited from the theme):
+- `_default/baseof.html` — adds `<link rel="canonical">` + `hreflang` alternates (incl. `x-default`) to `<head>`; the **early theme-setter `<script>`** in `<head>` (sets `data-theme` before paint); and the **toggle click-handler `<script>`** before `</body>`.
+- `index.html` — homepage; **deliberately minimal/"mysterious"**: title + `homeSubtitle` tagline + a `#home-tools` row (language switcher + theme toggle). The Posts/About menu and social icons were intentionally removed from the homepage (nav still lives in the header on inner pages).
+- `partials/header.html` — adds the language switcher + theme toggle (desktop + mobile).
+- `partials/language-switcher.html` — **local.** Renders `EN · DE · HR`, linking each language's translation of the current page (falls back to that language's home). Shown only when >1 language exists.
+- `partials/theme-toggle.html` — **local.** The sun/moon light-dark button (`#theme-toggle`); icon swaps via CSS on `[data-theme]`.
+- `partials/site-meta.html` — favicon/meta `<head>` block, trimmed to reference only the favicons that exist in `static/`; default `theme-color` is the dark bg.
+- `partials/footer.html` — theme attribution/copyright removed.
+- `partials/social-share.html` — email-share link uses `mailto:info@forge-tech.dev`.
+
+When you override another theme partial, copy it from `themes/hermit-v2/layouts/partials/` into root `layouts/partials/` and edit there.
+
+### Theming (dark default + light toggle)
+
+Colors are **runtime CSS custom properties**, not fixed Sass values. `style.scss` defines `:root { --bg/--surface/--text/--text-muted/--border }` as the **dark default** (also the no-JS fallback) and `:root[data-theme="light"] { … }` as the paper override. The themeable Sass vars in `_colors.scss` are set to `var(--…)` (e.g. `$html-background: var(--bg)`), so **don't wrap those in Sass color functions** (`darken()`/`rgba()`) — that breaks compilation (the scrollbar vars are kept static for this reason). `baseof.html`'s inline scripts set/persist `data-theme` (default `dark`) in `localStorage` and update the `theme-color` meta. Code blocks stay dark in both themes (see below).
+
+## Content model
+
+- `content/` holds Markdown. `content/posts/` are blog posts (list at `/posts/`); `content/about.md` and `content/Adam-Miranda-Artizada.md` are standalone pages. Front matter is mixed TOML (`+++`) and YAML (`---`) — both are valid, match the existing file when editing.
+- Site config is **`config.toml`** (not `hugo.toml`). Theme behavior is almost entirely config-driven — see `themes/hermit-v2/hugo.toml.example` for every available `[params.*]` flag and what it does before adding template logic.
+- Multilingual: `[languages]` en/de/hr in `config.toml`; UI strings live in `i18n/{en,de,hr}.toml`. Any new user-facing template string must be added to all three `i18n` files, not hardcoded. `defaultContentLanguageInSubdir = true` means URLs are prefixed `/en/`, `/de/`, `/hr/`.
+- **Translated content uses language-suffixed filenames** next to the English source: `about.md` → `about.de.md` / `about.hr.md`, `posts/first-post.md` → `first-post.de.md` / `.hr.md`, etc. Keep front-matter keys identical across variants and translate the values; keep `slug` the same so the language switcher can pair them. The de/hr translations are machine-translated and pending owner review.
+- **SEO:** `siteNoIndex = false` (indexable); `enableRobotsTXT = true` (robots.txt generated). The OpenGraph card image is `params.images = ["images/og-cover.png"]` → served from `static/images/og-cover.png` (currently the square brand logo; a 1200×630 cover can replace it). Any asset referenced by templates must live in `static/` — the repo-root `images/` dir is **not** published by Hugo.
+
+## Styling & JS
+
+- SCSS in `assets/scss/`, entry point `style.scss` which imports the partials (`_colors`, `_fonts`, `_syntax`, `_admonition`, `_gallery`, etc.). Compiled by Hugo Pipes at build — edit SCSS, not compiled CSS.
+- **Theming is runtime (dark default / light toggle)** — see the "Theming" subsection above. Code blocks intentionally stay dark in both themes (the `$syntax-*`/`$pre-*`/`$code-background` vars are static, not themed) because `_syntax.scss` token colors are tuned for a dark background — don't flip those without retuning `_syntax.scss`.
+- **Fonts** (`_fonts.scss`): `$fonts` is a clean sans system stack for body; `$display-fonts` is a restrained monospace applied to headings, the site brand, and the home title/tagline for a subtle typewriter voice (body stays sans for readability).
+- Vanilla JS in `assets/js/` (`main.js`, `gallery.js`, `code-copy.js`, `scrollwatcher.js`, `link-share.js`, `mathjax-assistant.js`) — no framework, no bundler; bundled via Hugo. `resources/_gen/` (Hugo's asset cache) is generated and now gitignored.
+- Content features via theme shortcodes: `figure`, `gallery`, `admonition`; Mermaid and MathJax wire through theme partials and render hooks in `themes/hermit-v2/layouts/_default/_markup/`.

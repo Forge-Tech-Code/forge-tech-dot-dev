@@ -70,10 +70,30 @@ $inserted-text-underline: {{.}};
   }
 }
 
+// ── Runtime theme tokens ────────────────────────────────────────────
+// Dark is the default (bare :root, also the no-JS fallback). The light
+// "paper" theme is opt-in via [data-theme="light"], set by the toggle.
+:root {
+  --bg: #1a1917;          // warm near-black page
+  --surface: #201f1c;     // header / raised surfaces
+  --text: #e8e4db;        // warm off-white ink
+  --text-muted: #9c968c;  // meta / secondary
+  --border: #33302b;      // hairline rules
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f6;          // warm paper
+  --surface: #faf9f6;
+  --text: #1f1d1b;        // near-black ink
+  --text-muted: #6f6a63;
+  --border: #e6e1d6;
+  color-scheme: light;
+}
+
 html {
   background: $html-background;
-  line-height: 1.6;
-  letter-spacing: .06em;
+  line-height: 1.7;
+  letter-spacing: normal;
   scroll-behavior: smooth;
 }
 
@@ -91,6 +111,16 @@ input,
 select,
 textarea {
   font-family: $fonts;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Subtle typewriter voice: monospace on headings & branding, body stays sans.
+h1, h2, h3, h4, h5, h6,
+.site-branding a {
+  font-family: $display-fonts;
+  letter-spacing: -.01em;
 }
 
 pre,
@@ -299,7 +329,7 @@ table {
   bottom: 0;
   width: 100%;
   box-sizing: border-box;
-  box-shadow: -1px -2px 3px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 -1px 0 var(--border), 0 -6px 18px rgba(0, 0, 0, 0.12);
   background-color: $site-header-background;
   animation-duration: .3s;
   animation-fill-mode: forwards;
@@ -471,16 +501,20 @@ p.img-404 {
 #home-title {
   margin: 0;
   text-align: center;
+  font-family: $display-fonts;
+  letter-spacing: -.02em;
 }
 
 #home-subtitle {
-  margin-top: 0;
+  margin-top: .4em;
   margin-bottom: 1.5em;
   text-align: center;
   line-height: normal;
-  font-size: .7em;
-  font-style: italic;
-  opacity: .9;
+  font-size: .72em;
+  font-family: $display-fonts;
+  font-style: normal;
+  letter-spacing: .01em;
+  opacity: .85;
 }
 
 #home-links {
@@ -1094,6 +1128,73 @@ a.footnote-ref {
     from, to { border-color: transparent }
     50% { border-color: $typewriter}
   }
+
+// Language switcher
+//
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  font-family: $display-fonts;
+  font-size: .78em;
+  letter-spacing: .04em;
+
+  a,
+  .lang-current {
+    padding: 0 .12em;
+  }
+
+  a {
+    color: var(--text-muted);
+    opacity: .85;
+    &:hover { color: $accent; opacity: 1; }
+  }
+
+  .lang-current {
+    color: $accent;
+    font-weight: 600;
+  }
+
+  .lang-sep {
+    color: var(--border);
+    margin: 0 .18em;
+    user-select: none;
+  }
+}
+
+#home-lang {
+  margin-top: 1.4em;
+  .language-switcher { font-size: 1em; }
+}
+
+.mobile-lang {
+  margin-top: .4em;
+  .language-switcher { font-size: 1em; }
+}
+
+// Theme (light/dark) toggle — icon swaps with the active theme
+#theme-toggle {
+  color: inherit;
+  line-height: 0;
+
+  svg { width: 1em; height: 1em; vertical-align: middle; }
+  .icon-sun { display: none; }
+  .icon-moon { display: inline; }
+}
+:root[data-theme="light"] #theme-toggle {
+  .icon-sun { display: inline; }
+  .icon-moon { display: none; }
+}
+
+#home-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  margin-top: 1.4em;
+  opacity: .85;
+
+  #theme-toggle { font-size: 1.15em; cursor: pointer; background: none; border: none; }
+}
 {{ end -}}
 {{- if (fileExists "assets/scss/userstyles.scss") }}
 @import "userstyles.scss";

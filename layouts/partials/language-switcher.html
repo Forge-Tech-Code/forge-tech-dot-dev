@@ -1,0 +1,18 @@
+{{- /* Language switcher: links to the current page's translation when it exists,
+        otherwise falls back to that language's home page. */ -}}
+{{- $page := . -}}
+<span class="language-switcher">
+{{- range $i, $site := .Sites -}}
+	{{- $lang := $site.Language -}}
+	{{- $url := $site.Home.RelPermalink -}}
+	{{- range $page.AllTranslations -}}
+		{{- if eq .Language.Lang $lang.Lang -}}{{- $url = .RelPermalink -}}{{- end -}}
+	{{- end -}}
+	{{- if $i }}<span class="lang-sep">·</span>{{ end -}}
+	{{- if eq $lang.Lang $page.Language.Lang -}}
+		<span class="lang-current" aria-current="true">{{ upper $lang.Lang }}</span>
+	{{- else -}}
+		<a href="{{ $url }}" hreflang="{{ $lang.Lang }}" title="{{ with $lang.LanguageName }}{{ . }}{{ else }}{{ upper $lang.Lang }}{{ end }}">{{ upper $lang.Lang }}</a>
+	{{- end -}}
+{{- end -}}
+</span>

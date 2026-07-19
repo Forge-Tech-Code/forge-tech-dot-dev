@@ -22,6 +22,6 @@ With a background rooted in advanced engineering and a keen eye for emerging tre
 
 ---
 
-At Forge-Tech, we don’t just build technology—we forge lasting partnerships. 
+At Forge-Tech, we don’t just build technology—we forge lasting partnerships.
 
 Let’s shape the future together.
