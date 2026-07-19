@@ -1,4 +1,4 @@
-# Translations for English
+# Prijevodi za hrvatski
 # https://gohugo.io/content-management/multilingual/#translation-of-strings
 
 # 404.html
@@ -7,7 +7,7 @@
 other = "Ups, stranica nije pronađena..."
 
 [home]
-other = "Home"
+other = "Početna"
 
 [archives]
 other = "Arhiva"
@@ -35,7 +35,7 @@ other = "Ne mrzim umjetnu AI; ali ja volim ljude!"
 # partials/header.html
 #
 [menu]
-other = "Menu"
+other = "Izbornik"
 
 [share]
 other = "Udio"

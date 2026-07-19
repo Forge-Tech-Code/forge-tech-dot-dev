@@ -5,5 +5,8 @@
 /.tofu/.terraform/
 /.tofu/*
 /public/*
+/resources/_gen/
 /.hugo_build.lock
 /.idea
+/tmp/
+/node_modules/

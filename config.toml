@@ -1,11 +1,10 @@
 
 title = "forge-tech"
 baseURL = "https://forge-tech.dev"
-homeSubtitle = "Wow, such subtitle"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
 theme = "hermit-v2"
-enableRobotsTXT = false
+enableRobotsTXT = true
 #publishDir = "../public"
 
 languageCode = "en-us"
@@ -18,16 +17,16 @@ languageCode = "en-us"
     weight = 1
   [languages.de]
     title = 'Forge-Tech'
+    languageCode = 'de'
+    weight = 2
     [languages.de.params]
       homeSubtitle = "Wir entwickeln nicht nur Technologien – wir schmieden …"
-      languageCode = 'de'
-    weight = 2
   [languages.hr]
     title = 'Forge-Tech'
+    languageCode = 'hr'
+    weight = 3
     [languages.hr.params]
       homeSubtitle = "Mi ne gradimo samo tehnologiju - mi kujemo..."
-      languageCode = 'hr'
-    weight = 3
  
 
 
@@ -57,7 +56,7 @@ expiryDate = ["expiryDate"]
   dateformNumTime = "2006-01-02 15:04 -0700"
 
   description = "Home of Forge-tech.dev"
-  images = ["./images/Forge-Tech - No Background"]
+  images = ["images/og-cover.png"]
   footerHideThemeName = true
   # bgImg = ""
   # gitUrl = "https://github.com/1bl4z3r/hermit-V2/tree/staging"
@@ -84,7 +83,7 @@ expiryDate = ["expiryDate"]
   # noIndex = false
   # denyRobots = "noindex, nofollow, noarchive"
   # allowRobots = "index, follow"
-  siteNoIndex = true
+  siteNoIndex = false
   # noIndexPages = ["404 Page not found"]
   usesAnimation = true
 
@@ -94,7 +93,7 @@ expiryDate = ["expiryDate"]
 
   [[params.socialLinks]]
     name = "linkedin"
-    url = "https://linkedin.com/aartizada"
+    url = "https://www.linkedin.com/in/aartizada"
 
   [[params.socialLinks]]
     name = "email"

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches-ignore:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.147.5
+      HUGO_ENVIRONMENT: production
+      TZ: Europe/Vienna
+    steps:
+      - name: Install Hugo CLI
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: git config core.quotepath false
+
+      - name: Markdown lint (content/)
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: 'content/**/*.md'
+
+      - name: Build with Hugo
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --baseURL "https://forge-tech.dev/"
+
+      - name: HTML link check
+        uses: wjdp/htmltest-action@master
+        with:
+          config: .htmltest.yml
