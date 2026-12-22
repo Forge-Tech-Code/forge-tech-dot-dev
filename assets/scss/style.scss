@@ -32,15 +32,15 @@ $inserted-text-underline: {{.}};
 // Scroll to Top color defination
 .scroll-up {
   .scroll {
-    #st-ring {
+    .st-ring {
       stroke: $scrolltotop-ring;
     }
 
-    #st-circle {
+    .st-circle {
       fill: $scrolltotop-circle;
     }
 
-    #st-arrow {
+    .st-arrow {
       fill: $scrolltotop-arrow;
     }
   }
@@ -1113,6 +1113,7 @@ a.footnote-ref {
     overflow: hidden; /* Ensures the content is not revealed until the animation */
     border-right: .5em solid $typewriter; /* The typwriter cursor */
     white-space: nowrap; /* Keeps the content on a single line */
+    box-sizing: border-box; /* The cursor counts towards the 100% width */
     margin: 0 auto 1.5em auto; /* Gives that scrolling effect as the typing happens */
     // letter-spacing: .100em; /* Adjust as needed */
     animation: typing 5s steps({{ strings.RuneCount .Site.Params.homeSubtitle }}, end),blink-caret .75s linear 5.1s infinite;
@@ -1129,6 +1130,11 @@ a.footnote-ref {
     from, to { border-color: transparent }
     50% { border-color: $typewriter}
   }
+
+// The one-line subtitle is a little wider than a 320px phone.
+@media (max-width: 360px) {
+  #home-center { font-size: .9em; }
+}
 
 // Cards on the projects page
 //

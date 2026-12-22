@@ -1,0 +1,11 @@
+{{ if and (.Site.Params.scrollToTop) (.Params.scrolltotop) }}
+{{- /* The icon is on the page twice (once in <noscript>), so its ids become classes. */ -}}
+{{ $icon := replace (partial "svg.html" (dict "context" . "name" "scrollup")) `id="st-` `class="st-` | safeHTML -}}
+<a href="#" aria-label="{{ i18n "scrollToTop" }}" class="scroll-up">{{ $icon }}</a>
+<noscript>
+    <a href="#" aria-label="{{ i18n "scrollToTop" }}" class="scroll-up show">{{ $icon }}</a>
+</noscript>
+{{ $scrollwatcher := resources.Get "js/scrollwatcher.js" -}}
+{{ $script := $scrollwatcher | minify | fingerprint -}}
+<script async src="{{ $script.Permalink }}" {{ printf "integrity=%q" $script.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+{{ end }}

@@ -61,3 +61,17 @@ jobs:
         uses: wjdp/htmltest-action@master
         with:
           config: .htmltest.yml
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Install Chromium for the browser tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Test
+        run: npm test
