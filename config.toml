@@ -5,6 +5,7 @@ defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = true
 theme = "hermit-v2"
 enableRobotsTXT = true
+enableGitInfo = true  # real "last changed" dates in the sitemap
 #publishDir = "../public"
 
 languageCode = "en-us"
@@ -13,6 +14,8 @@ languageCode = "en-us"
     title = 'Forge-Tech'
     [languages.en.params]
       homeSubtitle = "We don’t just build technology — we forge..."
+      homeTitle = "Forge-Tech | Custom software, websites and apps"
+      description = "Forge-Tech is Adam Miranda-Artizada's one-person tech business: custom software, websites, Android apps, automation, IT consulting and support."
     languageCode = 'en-us'
     weight = 1
   [languages.de]
@@ -21,12 +24,16 @@ languageCode = "en-us"
     weight = 2
     [languages.de.params]
       homeSubtitle = "Wir entwickeln nicht nur Technologien – wir schmieden …"
+      homeTitle = "Forge-Tech | Individuelle Software, Websites und Apps"
+      description = "Forge-Tech ist das Ein-Personen-Unternehmen von Adam Miranda-Artizada: individuelle Software, Websites, Android-Apps, Automatisierung, IT-Beratung und Support."
   [languages.hr]
     title = 'Forge-Tech'
     languageCode = 'hr'
     weight = 3
     [languages.hr.params]
       homeSubtitle = "Mi ne gradimo samo tehnologiju - mi kujemo..."
+      homeTitle = "Forge-Tech | Softver po mjeri, web stranice i aplikacije"
+      description = "Iza Forge-Techa stoji Adam Miranda-Artizada: softver po mjeri, web stranice, Android aplikacije, automatizacija, IT savjetovanje i podrška."
  
 
 
@@ -55,10 +62,9 @@ expiryDate = ["expiryDate"]
   dateformNum     = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04 -0700"
 
-  description = "Home of Forge-tech.dev"
-  images = ["images/og-cover.png"]
+  images = ["images/social-card.png"]  # 1200x630 link preview
   footerHideThemeName = true
-  # bgImg = ""
+  bgImg = "/images/og-cover.png"  # faded logo behind the homepage
   # gitUrl = "https://github.com/1bl4z3r/hermit-V2/tree/staging"
 
   justifyContent = false
@@ -81,7 +87,7 @@ expiryDate = ["expiryDate"]
   # initialPublish = "Initally Posted on: "
   # human = ["single","posts"]
   # noIndex = false
-  # denyRobots = "noindex, nofollow, noarchive"
+  denyRobots = "noindex, follow"
   # allowRobots = "index, follow"
   siteNoIndex = false
   # noIndexPages = ["404 Page not found"]
@@ -144,6 +150,15 @@ expiryDate = ["expiryDate"]
   name = "O meni"
   url = "about/"
   weight = 30
+
+# Tag pages only repeat the post list: keep them out of search and the sitemap.
+[[cascade]]
+  [cascade.target]
+    kind = "{taxonomy,term}"
+  [cascade.sitemap]
+    disable = true
+  [cascade.params]
+    noIndex = true
 
 [caches]
   [caches.images]

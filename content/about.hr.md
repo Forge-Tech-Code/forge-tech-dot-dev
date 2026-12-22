@@ -1,5 +1,6 @@
 +++
-title = "Forge-Tech"
+title = "O Forge-Techu"
+description = "Čime se bavi Forge-Tech: softver po mjeri, IT savjetovanje, automatizacija te tehnička podrška i održavanje za tvrtke i pojedince."
 slug = "about"
 scrolltotop = true
 author = "Adam Miranda-Artizada"

@@ -1,10 +1,10 @@
 ---
 title: "Forging a New Path: The Beginning of Forge-Tech"
 slug: "forging-a-new-path"
+description: "Why Adam Miranda-Artizada started Forge-Tech, and what to expect from it."
 date: 2025-05-23T21:24:11+02:00
 draft: false
 author: "Adam Miranda-Artizada"
-authorLink: "Adam-Miranda-Artizada"
 
 toc: true
 scrolltotop: true

@@ -1,10 +1,10 @@
 ---
 title: "Kovanje novog puta: Početak Forge-Techa"
 slug: "forging-a-new-path"
+description: "Zašto je Adam Miranda-Artizada pokrenuo Forge-Tech i što od njega možete očekivati."
 date: 2025-05-23T21:24:11+02:00
 draft: false
 author: "Adam Miranda-Artizada"
-authorLink: "Adam-Miranda-Artizada"
 
 toc: true
 scrolltotop: true
