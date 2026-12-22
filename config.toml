@@ -99,17 +99,51 @@ expiryDate = ["expiryDate"]
     name = "email"
     url = "mailto:info@forge-tech.dev"
 
-[menu]
+# The homepage links to the first two entries of each menu (layouts/index.html).
+[[languages.en.menus.main]]
+  name = "Projects"
+  url = "projects/"
+  weight = 10
 
-  [[menu.main]]
-    name = "Posts"
-    url = "posts/"
-    weight = 10
+[[languages.en.menus.main]]
+  name = "Blog"
+  url = "posts/"
+  weight = 20
 
-  [[menu.main]]
-    name = "About"
-    url = "about/"
-    weight = 20
+[[languages.en.menus.main]]
+  name = "About"
+  url = "about/"
+  weight = 30
+
+[[languages.de.menus.main]]
+  name = "Projekte"
+  url = "projects/"
+  weight = 10
+
+[[languages.de.menus.main]]
+  name = "Blog"
+  url = "posts/"
+  weight = 20
+
+[[languages.de.menus.main]]
+  name = "Über mich"
+  url = "about/"
+  weight = 30
+
+[[languages.hr.menus.main]]
+  name = "Projekti"
+  url = "projects/"
+  weight = 10
+
+[[languages.hr.menus.main]]
+  name = "Blog"
+  url = "posts/"
+  weight = 20
+
+[[languages.hr.menus.main]]
+  name = "O meni"
+  url = "about/"
+  weight = 30
 
 [caches]
   [caches.images]

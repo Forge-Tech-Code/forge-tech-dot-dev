@@ -20,13 +20,7 @@ S iskustvom utemeljenim na naprednom inženjerstvu i istančanim osjećajem za n
 - Rješenja za automatizaciju: Inteligentni sustavi koji optimiziraju radne tijekove, smanjuju troškove i povećavaju učinkovitost.
 - Tehnička podrška i održavanje: Pouzdana i brza usluga koja održava vaše poslovanje neometanim.
 
-## Aplikacije
-
-Izrađujem i male Android aplikacije:
-
-- [BookNook](https://booknook.lol/): ugodan dnevnik čitanja.
-- [Pomalo](https://pomalo.lifestyle/): polagano disanje i zvučni krajolici, bez računa i bez oglasa.
-- [Greetbox](https://greetbox.app/): čestitke koje šaljete kao poveznicu.
+Izrađujem i male Android aplikacije, održavam web stranice i radim na sporednim misijama: pogledajte [Projekte]({{< relref "projects.md" >}}).
 
 ---
 

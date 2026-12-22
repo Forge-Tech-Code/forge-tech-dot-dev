@@ -37,7 +37,7 @@ Hugo resolves a template from the repo-root `layouts/` first, then falls back to
 
 Root `layouts/` contains **only genuine overrides** (everything else is inherited from the theme):
 - `_default/baseof.html` — adds `<link rel="canonical">` + `hreflang` alternates (incl. `x-default`) to `<head>`; the **early theme-setter `<script>`** in `<head>` (sets `data-theme` before paint); and the **toggle click-handler `<script>`** before `</body>`.
-- `index.html` — homepage; **deliberately minimal/"mysterious"**: title + `homeSubtitle` tagline + a `#home-tools` row (language switcher + theme toggle). The Posts/About menu and social icons were intentionally removed from the homepage (nav still lives in the header on inner pages).
+- `index.html` — homepage; **deliberately minimal/"mysterious"**: title + `homeSubtitle` tagline + a `#home-tools` row (projects · blog links, language switcher, theme toggle). The links are the **first two entries of the main menu**. About and the social icons are intentionally not on the homepage (the full nav lives in the header on inner pages).
 - `partials/header.html` — adds the language switcher + theme toggle (desktop + mobile).
 - `partials/language-switcher.html` — **local.** Renders `EN · DE · HR`, linking each language's translation of the current page (falls back to that language's home). Shown only when >1 language exists.
 - `partials/theme-toggle.html` — **local.** The sun/moon light-dark button (`#theme-toggle`); icon swaps via CSS on `[data-theme]`.
@@ -53,9 +53,9 @@ Colors are **runtime CSS custom properties**, not fixed Sass values. `style.scss
 
 ## Content model
 
-- `content/` holds Markdown. `content/posts/` are blog posts (list at `/posts/`); `content/about.md` and `content/Adam-Miranda-Artizada.md` are standalone pages. Front matter is mixed TOML (`+++`) and YAML (`---`) — both are valid, match the existing file when editing.
+- `content/` holds Markdown. `content/posts/` are blog posts (list at `/posts/`); `content/projects.md` (apps, maintained websites, side quests), `content/about.md` and `content/Adam-Miranda-Artizada.md` are standalone pages. A new project goes into all three `projects*.md` files as a `project` card (local shortcodes in `layouts/shortcodes/`), with a 640x400 screenshot in `static/images/projects/`. Front matter is mixed TOML (`+++`) and YAML (`---`) — both are valid, match the existing file when editing.
 - Site config is **`config.toml`** (not `hugo.toml`). Theme behavior is almost entirely config-driven — see `themes/hermit-v2/hugo.toml.example` for every available `[params.*]` flag and what it does before adding template logic.
-- Multilingual: `[languages]` en/de/hr in `config.toml`; UI strings live in `i18n/{en,de,hr}.toml`. Any new user-facing template string must be added to all three `i18n` files, not hardcoded. `defaultContentLanguageInSubdir = true` means URLs are prefixed `/en/`, `/de/`, `/hr/`.
+- Multilingual: `[languages]` en/de/hr in `config.toml`; UI strings live in `i18n/{en,de,hr}.toml`, menu labels in `[[languages.<lang>.menus.main]]` in `config.toml`. Any new user-facing template string must be added to all three `i18n` files, not hardcoded. `defaultContentLanguageInSubdir = true` means URLs are prefixed `/en/`, `/de/`, `/hr/`.
 - **Translated content uses language-suffixed filenames** next to the English source: `about.md` → `about.de.md` / `about.hr.md`, `posts/first-post.md` → `first-post.de.md` / `.hr.md`, etc. Keep front-matter keys identical across variants and translate the values; keep `slug` the same so the language switcher can pair them. The de/hr translations are machine-translated and pending owner review.
 - **SEO:** `siteNoIndex = false` (indexable); `enableRobotsTXT = true` (robots.txt generated). The OpenGraph card image is `params.images = ["images/og-cover.png"]` → served from `static/images/og-cover.png` (currently the square brand logo; a 1200×630 cover can replace it). Any asset referenced by templates must live in `static/` — the repo-root `images/` dir is **not** published by Hugo.
 
@@ -63,6 +63,6 @@ Colors are **runtime CSS custom properties**, not fixed Sass values. `style.scss
 
 - SCSS in `assets/scss/`, entry point `style.scss` which imports the partials (`_colors`, `_fonts`, `_syntax`, `_admonition`, `_gallery`, etc.). Compiled by Hugo Pipes at build — edit SCSS, not compiled CSS.
 - **Theming is runtime (dark default / light toggle)** — see the "Theming" subsection above. Code blocks intentionally stay dark in both themes (the `$syntax-*`/`$pre-*`/`$code-background` vars are static, not themed) because `_syntax.scss` token colors are tuned for a dark background — don't flip those without retuning `_syntax.scss`.
-- **Fonts** (`_fonts.scss`): `$fonts` is a clean sans system stack for body; `$display-fonts` is a restrained monospace applied to headings, the site brand, and the home title/tagline for a subtle typewriter voice (body stays sans for readability).
+- **Fonts** (`_fonts.scss`): `$fonts` is a clean sans system stack for body; `$display-fonts` is a restrained monospace applied to headings, the site brand, and the home tagline for a subtle typewriter voice (body stays sans for readability). `$title-font` is only for the big homepage title, self-hosted in `static/fonts/`.
 - Vanilla JS in `assets/js/` (`main.js`, `gallery.js`, `code-copy.js`, `scrollwatcher.js`, `link-share.js`, `mathjax-assistant.js`) — no framework, no bundler; bundled via Hugo. `resources/_gen/` (Hugo's asset cache) is generated and now gitignored.
 - Content features via theme shortcodes: `figure`, `gallery`, `admonition`; Mermaid and MathJax wire through theme partials and render hooks in `themes/hermit-v2/layouts/_default/_markup/`.

@@ -20,13 +20,7 @@ With a background rooted in advanced engineering and a keen eye for emerging tre
 - Automation Solutions: Intelligent systems that optimize workflow, reduce costs, and drive efficiency.
 - Technical Support & Maintenance: Reliable, responsive service to keep your business running smoothly.
 
-## Apps
-
-I also make small Android apps:
-
-- [BookNook](https://booknook.lol/): a cozy reading tracker.
-- [Pomalo](https://pomalo.lifestyle/): slow breathing and soundscapes, with no account and no ads.
-- [Greetbox](https://greetbox.app/): greeting cards you send as a link.
+I also make small Android apps, look after websites and chase side quests: see [Projects]({{< relref "projects.md" >}}).
 
 ---
 

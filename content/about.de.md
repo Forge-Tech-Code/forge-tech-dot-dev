@@ -20,13 +20,7 @@ Mit einem Hintergrund in fortgeschrittener Ingenieurskunst und einem sicheren Ge
 - Automatisierungslösungen: Intelligente Systeme, die Arbeitsabläufe optimieren, Kosten senken und die Effizienz steigern.
 - Technischer Support & Wartung: Zuverlässiger, reaktionsschneller Service, der Ihr Unternehmen am Laufen hält.
 
-## Apps
-
-Ich entwickle auch kleine Android-Apps:
-
-- [BookNook](https://booknook.lol/): ein gemütliches Lesetagebuch.
-- [Pomalo](https://pomalo.lifestyle/): ruhiges Atmen und Klanglandschaften, ohne Konto und ohne Werbung.
-- [Greetbox](https://greetbox.app/): Grußkarten, die Sie als Link verschicken.
+Ich entwickle auch kleine Android-Apps, betreue Websites und verfolge Nebenquests: siehe [Projekte]({{< relref "projects.md" >}}).
 
 ---
 

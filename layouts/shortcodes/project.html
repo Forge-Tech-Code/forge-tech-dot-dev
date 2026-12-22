@@ -1,0 +1,5 @@
+{{- /* One card: name, url without https:// (markdownlint flags it), and img = a 640x400 file in static/images/projects/. Goes inside "projects". */ -}}
+<div class="project">
+	<a href="https://{{ .Get "url" }}"><img src="{{ printf "images/projects/%s" (.Get "img") | relURL }}" width="640" height="400" loading="lazy" alt="">{{ .Get "name" }}</a>
+	<p>{{ .Inner | markdownify }}</p>
+</div>

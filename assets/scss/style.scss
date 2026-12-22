@@ -501,8 +501,9 @@ p.img-404 {
 #home-title {
   margin: 0;
   text-align: center;
-  font-family: $display-fonts;
-  letter-spacing: -.02em;
+  font-family: $title-font;
+  font-weight: normal;
+  letter-spacing: -.04em;
 }
 
 #home-subtitle {
@@ -1129,9 +1130,32 @@ a.footnote-ref {
     50% { border-color: $typewriter}
   }
 
-// Language switcher
+// Cards on the projects page
 //
-.language-switcher {
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.8em 1.5em;
+  margin: 1.2em 0 2.5em;
+}
+
+.project {
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 .6em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  a:hover img { border-color: $accent; }
+  p { margin: .2em 0 0; font-size: .9em; line-height: 1.5; }
+}
+
+// Language switcher, and the homepage links in the same style
+//
+.language-switcher,
+.home-nav {
   display: inline-flex;
   align-items: center;
   font-family: $display-fonts;
@@ -1161,6 +1185,8 @@ a.footnote-ref {
   }
 }
 
+.home-nav { text-transform: lowercase; }
+
 #home-lang {
   margin-top: 1.4em;
   .language-switcher { font-size: 1em; }
@@ -1189,11 +1215,23 @@ a.footnote-ref {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.1em;
+  flex-wrap: wrap;
+  gap: .4em 1.1em;
   margin-top: 1.4em;
   opacity: .85;
 
   #theme-toggle { font-size: 1.15em; cursor: pointer; background: none; border: none; }
+}
+
+@media (max-width: 520px) {
+  // Keeps the links, languages and theme button on one line on a phone.
+  #home-tools {
+    column-gap: .5em;
+    .home-nav, .language-switcher { font-size: .62em; }
+    #theme-toggle { margin: 0; }
+  }
+  // The German tagline is too long for a phone at the normal size.
+  :lang(de) #home-subtitle { font-size: .4em; }
 }
 {{ end -}}
 {{- if (fileExists "assets/scss/userstyles.scss") }}
