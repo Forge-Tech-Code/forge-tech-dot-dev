@@ -8,7 +8,6 @@ The site is in English, German (/de/) and Croatian (/hr/). The links below are t
 
 - [Projects](https://forge-tech.dev/en/projects/): apps, maintained websites and side quests
 - [About](https://forge-tech.dev/en/about/): the services Forge-Tech offers
-- [Adam Miranda-Artizada](https://forge-tech.dev/en/adam/): the founder
 - [Blog](https://forge-tech.dev/en/posts/): all posts
 
 ## Apps

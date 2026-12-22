@@ -1,6 +1,6 @@
 {{- /* Structured data: who runs the site on every home page, BlogPosting for posts, WebPage for the rest. */ -}}
 {{- $org := printf "%s#organization" (absURL "") -}}
-{{- $person := dict "@type" "Person" "@id" (printf "%s#adam" (absURL "")) "name" .Site.Params.author.name "url" ("adam/" | absLangURL) -}}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#adam" (absURL "")) "name" .Site.Params.author.name -}}
 {{- $sameAs := slice -}}
 {{- range .Site.Params.socialLinks }}{{ if hasPrefix .url "http" }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end -}}
 {{- $data := false -}}
