@@ -82,9 +82,9 @@ $pagescrollbar-thumb-hover: $accent !default;
 $tableofcontents-background: transparent;
 
 // Table of Contents Scrollbar
-$tableofcontents-scrollbar-track: darken($pagescrollbar-thumb, 10%) !default;
+$tableofcontents-scrollbar-track: #6f6b63 !default; // $pagescrollbar-thumb, 10% darker
 $tableofcontents-scrollbar-thumb: $japanese-indigo !default;
-$tableofcontents-scrollbar-thumb-hover: lighten($japanese-indigo, 10%) !default;
+$tableofcontents-scrollbar-thumb-hover: #3e5871 !default; // $japanese-indigo, 10% lighter
 
 // Text color
 $text: var(--text) !default;

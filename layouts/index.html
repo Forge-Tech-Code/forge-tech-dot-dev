@@ -25,7 +25,7 @@
 					<a href="{{ $e.URL | absLangURL }}">{{ $e.Name }}</a>
 				{{- end -}}
 				</nav>
-				{{- if gt (len .Sites) 1 -}}{{ partial "language-switcher.html" . }}{{- end -}}
+				{{- if gt (len hugo.Sites) 1 -}}{{ partial "language-switcher.html" . }}{{- end -}}
 				{{- partial "theme-toggle.html" . -}}
 			</div>
 		</div>
