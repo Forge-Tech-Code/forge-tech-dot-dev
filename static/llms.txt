@@ -1,0 +1,27 @@
+# Forge-Tech
+
+> The one-person tech business of Adam Miranda-Artizada: custom software, websites, Android apps, automation, IT consulting and support. Contact: info@forge-tech.dev
+
+The site is in English, German (/de/) and Croatian (/hr/). The links below are the English pages.
+
+## Pages
+
+- [Projects](https://forge-tech.dev/en/projects/): apps, maintained websites and side quests
+- [About](https://forge-tech.dev/en/about/): the services Forge-Tech offers
+- [Adam Miranda-Artizada](https://forge-tech.dev/en/adam/): the founder
+- [Blog](https://forge-tech.dev/en/posts/): all posts
+
+## Apps
+
+- [BookNook](https://booknook.lol/): a cozy reading tracker for Android
+- [Pomalo](https://pomalo.lifestyle/): slow breathing and soundscapes for Android, with no account and no ads
+- [Greetbox](https://greetbox.app/): greeting cards you send as a link, for Android
+- [Sprig](https://sprig.quest/): plant watering reminders for Android
+- [Tend](https://tendapp.xyz/): a gentle habit tracker for Android
+
+## Side quests
+
+- [Aegis](https://krathos.systems/): one place for a team to manage the instructions its AI coding tools follow
+- [Proteus](https://github.com/Krathos-systems/proteus): turns an event into an AI agent run
+- [Svetovit](https://codeberg.org/f0rg3t3ch/svetovit): self-hosted, end-to-end encrypted location sharing for one family
+- [Practical Python](https://practicalpython.org/): a Discord community for people who write Python

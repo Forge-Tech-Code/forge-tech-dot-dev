@@ -1,6 +1,7 @@
 ---
 title: "Einen neuen Weg schmieden: Die Anfänge von Forge-Tech"
 slug: "forging-a-new-path"
+description: "Warum Adam Miranda-Artizada Forge-Tech gegründet hat und was Sie davon erwarten können."
 date: 2025-05-23T21:24:11+02:00
 draft: false
 author: "Adam Miranda-Artizada"

@@ -1,7 +1,8 @@
 ---
 title: "Adam Miranda-Artizada"
 slug: "adam"
-date: 1989-10-24T21:24:45+02:00
+description: "Adam Miranda-Artizada stoji iza Forge-Techa: softver po mjeri, automatizacija radnih tijekova i IT savjetovanje."
+date: 2025-05-24
 comments: false
 
 ---

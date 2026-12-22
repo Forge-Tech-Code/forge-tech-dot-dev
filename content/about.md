@@ -1,5 +1,6 @@
 +++
-title = "Forge-Tech"
+title = "About Forge-Tech"
+description = "What Forge-Tech does: custom software, IT consulting, automation, and technical support and maintenance for businesses and individuals."
 slug = "about"
 scrolltotop = true
 author = "Adam Miranda-Artizada"

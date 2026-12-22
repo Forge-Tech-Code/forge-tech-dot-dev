@@ -1,7 +1,8 @@
 ---
 title: "Adam Miranda-Artizada"
 slug: "adam"
-date: 1989-10-24T21:24:45+02:00
+description: "Adam Miranda-Artizada is the founder of Forge-Tech: an engineer who builds custom software, automates workflows and advises on IT."
+date: 2025-05-24
 comments: false
 
 ---
