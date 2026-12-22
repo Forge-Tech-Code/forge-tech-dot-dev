@@ -19,6 +19,12 @@
 			<p id="home-subtitle">{{.}}</p>
 			{{- end }}
 			<div id="home-tools">
+				<nav class="home-nav" aria-label="{{ i18n "menu" }}">
+				{{- range $i, $e := first 2 .Site.Menus.main -}}
+					{{- if $i }}<span class="lang-sep">·</span>{{ end -}}
+					<a href="{{ $e.URL | absLangURL }}">{{ $e.Name }}</a>
+				{{- end -}}
+				</nav>
 				{{- if gt (len .Sites) 1 -}}{{ partial "language-switcher.html" . }}{{- end -}}
 				{{- partial "theme-toggle.html" . -}}
 			</div>

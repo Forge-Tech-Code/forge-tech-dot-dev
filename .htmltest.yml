@@ -7,5 +7,6 @@ CheckMailto: true
 CheckExternal: false
 IgnoreInternalEmptyHash: true
 IgnoreAltMissing: false
+IgnoreAltEmpty: true   # alt="" is right for a decorative image next to its own label
 EnforceHTTPS: false
 IgnoreDirectoryMissingTrailingSlash: true
