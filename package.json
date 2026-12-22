@@ -1,0 +1,14 @@
+{
+  "name": "forge-tech-dot-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "hugo --gc --minify --cleanDestinationDir --baseURL https://forge-tech.dev/",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "linkedom": "0.18.15",
+    "playwright": "1.66.1"
+  }
+}

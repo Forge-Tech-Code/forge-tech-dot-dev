@@ -22,13 +22,19 @@ hugo new content posts/my-post.md   # scaffold a post from archetypes/posts.md
 hugo --gc --minify --baseURL "https://forge-tech.dev/"   # must build clean
 npx markdownlint-cli2 "content/**/*.md"                  # config: .markdownlint.jsonc
 htmltest -c .htmltest.yml                                # link/asset check against ./public (build first)
+npm ci && npm test                                       # reads ./public (build first, with the production baseURL)
 ```
-There is no `package.json`; markdownlint runs via `npx`, htmltest via its GitHub action.
+`package.json` is only for the tests; markdownlint runs via `npx`, htmltest via its GitHub action. Locally,
+`CHROMIUM_PATH=/usr/bin/google-chrome npm test` skips the Playwright browser download.
+
+- `tests/general.test.mjs`, `browser.test.mjs` and `lib.mjs` are the same in all ten sites: a change to one goes in all of them.
+- `tests/page.test.mjs` holds this site's own rules. `tests/site.config.mjs` holds its pages: a new page or post needs a line there.
+- When a test fails, fix the page, not the test, unless the rule itself changed.
 
 ## Deployment & CI
 
 - `.github/workflows/hugo.yaml` (deploy) builds with Hugo extended + Dart Sass and publishes `./public` to **GitHub Pages** on every push to `main` (or manual dispatch). `TZ=Europe/Vienna`.
-- `.github/workflows/ci.yaml` (validation) runs on **pull requests** and non-`main` pushes: markdownlint → Hugo build → htmltest. Keep it green before merging.
+- `.github/workflows/ci.yaml` (validation) runs on **pull requests** and non-`main` pushes: markdownlint → Hugo build → htmltest → `npm test`. Keep it green before merging.
 - Actual git `origin` is **GitHub** (`Forge-Tech-Code/forge-tech.dev`) despite the `git.doopnet.cloud` repo path. There is a `.tofu/` OpenTofu/Terraform setup referenced in `.gitignore` (not committed) — infra lives outside this repo.
 
 ## Architecture & layout resolution
@@ -43,6 +49,7 @@ Root `layouts/` contains **only genuine overrides** (everything else is inherite
 - `partials/theme-toggle.html` — **local.** The sun/moon light-dark button (`#theme-toggle`); icon swaps via CSS on `[data-theme]`.
 - `partials/site-meta.html` — favicon/meta `<head>` block, trimmed to reference only the favicons that exist in `static/`; default `theme-color` is the dark bg.
 - `partials/footer.html` — theme attribution/copyright removed.
+- `partials/scroll-to-top.html`, `_default/_markup/render-heading.html` — accessibility fixes: a name for the link, no duplicate ids, no keyboard stop on hidden anchors.
 - `partials/social-share.html` — email-share link uses `mailto:info@forge-tech.dev`.
 
 When you override another theme partial, copy it from `themes/hermit-v2/layouts/partials/` into root `layouts/partials/` and edit there.

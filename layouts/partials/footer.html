@@ -9,5 +9,5 @@ For posts/articles pages, posts-footer.html
 <p>
 	{{- if not .Site.Params.footerHideThemeName -}}
 	{{- end -}}
-	{{- with .OutputFormats.Get "RSS" }}<a href="{{ "index.xml" | absLangURL }}" target="_blank" title="rss">{{- partial "svg.html" (dict "context" . "name" "rss") -}}</a>{{- end -}}
+	{{- with .OutputFormats.Get "RSS" }}<a href="{{ "index.xml" | absLangURL }}" target="_blank" rel="noopener" title="rss">{{- partial "svg.html" (dict "context" . "name" "rss") -}}</a>{{- end -}}
 </p>
