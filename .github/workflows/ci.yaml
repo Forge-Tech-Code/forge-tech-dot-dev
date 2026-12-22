@@ -24,7 +24,7 @@ jobs:
   build-and-check:
     runs-on: ubuntu-latest
     env:
-      HUGO_VERSION: 0.147.5
+      HUGO_VERSION: 0.172.4
       HUGO_ENVIRONMENT: production
       TZ: Europe/Vienna
     steps:
@@ -37,7 +37,7 @@ jobs:
         run: sudo snap install dart-sass
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
@@ -46,7 +46,7 @@ jobs:
         run: git config core.quotepath false
 
       - name: Markdown lint (content/)
-        uses: DavidAnson/markdownlint-cli2-action@v19
+        uses: DavidAnson/markdownlint-cli2-action@v25
         with:
           globs: 'content/**/*.md'
 

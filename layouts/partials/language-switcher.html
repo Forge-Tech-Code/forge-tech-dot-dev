@@ -2,7 +2,7 @@
         otherwise falls back to that language's home page. */ -}}
 {{- $page := . -}}
 <span class="language-switcher">
-{{- range $i, $site := .Sites -}}
+{{- range $i, $site := hugo.Sites -}}
 	{{- $lang := $site.Language -}}
 	{{- $url := $site.Home.RelPermalink -}}
 	{{- range $page.AllTranslations -}}
@@ -12,7 +12,7 @@
 	{{- if eq $lang.Lang $page.Language.Lang -}}
 		<span class="lang-current" aria-current="true">{{ upper $lang.Lang }}</span>
 	{{- else -}}
-		<a href="{{ $url }}" hreflang="{{ $lang.Lang }}" title="{{ with $lang.LanguageName }}{{ . }}{{ else }}{{ upper $lang.Lang }}{{ end }}">{{ upper $lang.Lang }}</a>
+		<a href="{{ $url }}" hreflang="{{ $lang.Lang }}" title="{{ with $lang.Label }}{{ . }}{{ else }}{{ upper $lang.Lang }}{{ end }}">{{ upper $lang.Lang }}</a>
 	{{- end -}}
 {{- end -}}
 </span>

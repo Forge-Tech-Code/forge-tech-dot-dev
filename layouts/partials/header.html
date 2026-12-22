@@ -7,7 +7,7 @@
 				<nav class="site-nav hide-in-mobile">{{- partialCached "menu.html" . -}}</nav>
 			</div>
 			<div class="hdr-right hdr-icons">
-				{{- if gt (len .Sites) 1 -}}
+				{{- if gt (len hugo.Sites) 1 -}}
 				<span class="hdr-links hide-in-mobile">{{- partial "language-switcher.html" . -}}</span>
 				{{- end -}}
 				{{- partial "theme-toggle.html" . -}}
@@ -30,7 +30,7 @@
 			{{- range .Site.Menus.main }}
 			<li><a href="{{ .URL | absLangURL }}">{{ .Name }}</a></li>
 			{{- end }}
-			{{- if gt (len .Sites) 1 }}
+			{{- if gt (len hugo.Sites) 1 }}
 			<li class="mobile-lang">{{- partial "language-switcher.html" . -}}</li>
 			{{- end }}
 		</ul>
