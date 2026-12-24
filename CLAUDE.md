@@ -8,7 +8,7 @@ The marketing/blog site for **forge-tech.dev**, a solo tech-consulting business 
 
 ## Commands
 
-Hugo is not installed in this environment by default — install the **extended** build (Dart Sass is required because SCSS is compiled at build time). CI pins Hugo `0.172.4`, which has no built-in LibSass, so `sass` (Dart Sass) must be on `PATH`. The vendored theme still emits a few deprecation warnings; they are harmless against the pinned version. Dart Sass 2 no longer evaluates `darken()`/`lighten()`: use literal colors.
+Hugo is not installed in this environment by default — install the **extended** build (Dart Sass is required because SCSS is compiled at build time). CI pins Hugo `0.173.1`, which has no built-in LibSass, so `sass` (Dart Sass) must be on `PATH`. The vendored theme still emits a few deprecation warnings; they are harmless against the pinned version. Dart Sass 2 no longer evaluates `darken()`/`lighten()`: use literal colors.
 
 ```bash
 hugo server -D              # local dev server with drafts, live reload → localhost:1313
