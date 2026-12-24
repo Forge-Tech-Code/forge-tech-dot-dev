@@ -15,18 +15,19 @@
 {{ define "main" }}
 	{{- if (or .Params.images .Params.featuredImg) }}
 	<div class="bg-img"></div>
+	{{- if .Params.ImgCopyright }}<div class="bg-img-copyright">{{ .Params.ImgCopyright | safeHTML }}</div>{{- end }}
 	{{- end }}
 	<main class="site-main section-inner {{- if ne false .Site.Params.usesAnimation }} animated fadeIn faster {{- end -}}">
 		{{- if and (not (eq .Site.Params.legacyLayout nil)) (.Site.Params.legacyLayout) -}}
 		<article class="thin">
 			<header class="post-header">
-				<div class="post-date"><span>{{ .Date.Format .Site.Params.dateform }}</span></div>
+				<div class="post-date"><span>{{ .Date.Format (default "Jan 2, 2006" .Site.Params.dateform.LongDate) }}</span></div>
 				<h1>{{ .Title }}</h1>
 			</header>
 			<div class="content">
 				{{ .Content | safeHTML }}
 			</div>
-			{{- if .Site.Params.relatedPosts }}
+			{{- if $.Site.Params.pages.relatedPosts }}
 			{{- partial "related-posts.html" . -}}
 			{{- end }}
 			<hr class="post-end">
@@ -35,7 +36,7 @@
 		{{- else -}}
 		<article class="thin">
 			<header class="post-header">
-				<div class="post-date"><span>{{ .Date.Format .Site.Params.dateform }}</span></div>
+				<div class="post-date"><span>{{ .Date.Format (default "Jan 2, 2006" .Site.Params.dateform.LongDate) }}</span></div>
 				<h1>{{ .Title }}</h1>
 			</header>
 			<div class="post-description">{{- partial "posts_single_info.html" . -}}</div>
@@ -44,7 +45,7 @@
 				 {{ .Content | safeHTML }}
 			</div>
 			{{ partial "brainMade.html" . }}
-			{{- if .Site.Params.relatedPosts }}
+			{{- if $.Site.Params.pages.relatedPosts }}
 			{{- partial "related-posts.html" . -}}
 			{{- end }}
 		</article>
@@ -73,5 +74,5 @@
 	</main>
 {{ end }}
 
-{{ define "footer" }}<footer id="site-footer" class="section-inner thin {{- if ne false .Site.Params.usesAnimation }} animated fadeIn faster {{- end -}}">{{- if templates.Exists "partials/posts-footer.html" -}}{{- partialCached "posts-footer.html" . -}}{{- else -}}{{- partial "footer.html" . -}}{{- end -}}</footer>
+{{ define "footer" }}<footer id="site-footer" class="section-inner thin {{- if ne false .Site.Params.usesAnimation }} animated fadeIn faster {{- end -}}">{{- if templates.Exists "_partials/posts-footer.html" -}}{{- partialCached "posts-footer.html" . -}}{{- else -}}{{- partial "footer.html" . -}}{{- end -}}</footer>
 {{ end }}

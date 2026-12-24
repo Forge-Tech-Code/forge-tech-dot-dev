@@ -1,0 +1,86 @@
+{{- $rootCtx := . -}}
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale }}">
+
+<head>
+<script>
+/* Set the theme before paint to avoid a flash. Default is dark; a saved
+   choice ("light"/"dark") wins. Keep in sync with the toggle below. */
+(function(){try{var t=localStorage.getItem('theme');}catch(e){}document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');})();
+</script>
+{{- partial "google-tag-manager.html" (dict "context" . "name" "head") -}}
+{{- partial "analytics.html" . -}}
+{{- partial "site-meta.html" . -}}
+{{- partial "structure-extra.html" . -}}
+{{- partial "webschema.html" . -}}
+<title>{{ if .IsHome }}{{ .Site.Params.homeTitle }}{{ else }}{{ block "title" . }}{{ .Title }}{{ end }}{{ if not (in .Title .Site.Title) }} | {{ .Site.Title }}{{ end }}{{ end }}</title>
+<link rel="canonical" href="{{ .Permalink }}" />
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
+{{- end }}
+{{- range .AllTranslations }}{{ if eq .Language.Lang "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+{{- end }}{{ end }}
+{{ range .AlternativeOutputFormats -}}
+{{ printf `<link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .Permalink $.Title | safeHTML }}
+{{ end -}}
+{{ $style := resources.Get "scss/style.scss" | resources.ExecuteAsTemplate (printf "css/style.%s.css" .Language.Lang) . | toCSS | minify | fingerprint -}}
+<link rel="stylesheet" media="screen" href="{{ $style.Permalink }}" {{ printf "integrity=%q" $style.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous">
+{{- range .Params.custom_css -}}
+{{ $c_css := resources.Get . | resources.ExecuteAsTemplate "css/style.css" $rootCtx | toCSS | minify | fingerprint -}}
+<link rel="stylesheet" media="screen" href="{{ $c_css.Permalink }}" {{ printf "integrity=%q" $c_css.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous">
+{{- end -}}
+{{- if $.Page.Params.print -}}
+{{- $PRNTCSS := resources.Get "custom_css/print.scss" | resources.ExecuteAsTemplate "css/style.css" $rootCtx | toCSS | minify | fingerprint -}}
+<link rel="stylesheet" media="print" href="{{ $PRNTCSS.Permalink }}" {{ printf "integrity=%q" $PRNTCSS.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous">
+{{- end -}}
+{{- block "head" . -}}{{- end -}}
+{{- if templates.Exists "_partials/extra-head.html" -}}{{- partial "extra-head.html" . -}}{{- end -}}
+{{- partialCached "speculation-rules.html" . .RelPermalink -}}
+</head>
+
+<body id="page">
+{{- partial "google-tag-manager.html" (dict "context" . "name" "body") -}}
+{{- block "header" . -}}{{ end -}}
+{{- block "main" . -}}{{ end -}}
+{{- block "footer" . -}}{{ end }}
+{{- partial "scroll-to-top.html" . }}
+{{- $main := resources.Get "js/main.js" -}}
+{{- if .Site.Params.code_copy_button | default true -}}
+	{{ $codeCopy := resources.Get "js/code-copy.js" -}}
+	{{ $script := slice $main $codeCopy | resources.Concat "js/bundle.js" | minify | fingerprint -}}
+	<script async src="{{ $script.Permalink }}" {{ printf "integrity=%q" $script.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+{{- else -}}
+	{{ $script := $main | minify | fingerprint -}}
+	<script async src="{{ $script.Permalink }}" {{ printf "integrity=%q" $script.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+{{- end -}}
+{{- if and (not (eq .Site.Params.shareSocial nil)) (.Site.Params.shareSocial) -}}
+{{ $linkshare := resources.Get "js/social-share.js" | minify | fingerprint -}}
+<script async src="{{ $linkshare.Permalink }}" {{ printf "integrity=%q" $linkshare.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+{{- end -}}
+{{- range .Params.custom_js -}}
+{{ $c_js := resources.Get . | minify | fingerprint -}}
+<script defer src="{{ $c_js.Permalink }}" {{ printf "integrity=%q" $c_js.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+{{- end }}
+{{- if and .Site.Params.homeSubtitlePrinter .IsHome -}}
+{{ $typewriter := resources.Get "js/typewriter.js" | minify | fingerprint -}}
+<script defer src="{{ $typewriter.Permalink }}" {{ printf "integrity=%q" $typewriter.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+{{- end -}}
+{{- partial "mathjax.html" . -}}
+{{- partial "mermaid.html" . -}}
+{{- if templates.Exists "_partials/extra-foot.html" -}}{{- partial "extra-foot.html" . -}}{{- end }}
+<script>
+/* Theme toggle: flip data-theme, persist, and update the address-bar color.
+   Delegated so it works for the header and homepage buttons alike. */
+(function(){var c={light:'#faf9f6',dark:'#1a1917'};document.addEventListener('click',function(e){var b=e.target.closest('#theme-toggle');if(!b)return;var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('theme',next);}catch(err){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',c[next]);});})();
+</script>
+{{ if .HasShortcode "gallery" }}
+  {{ $galleryJS := resources.Get "js/gallery.js" }}
+  {{ if $galleryJS }}
+    {{ $galleryJS = $galleryJS | minify | fingerprint }}
+    <script defer src="{{ $galleryJS.RelPermalink }}" {{ printf "integrity=%q" $galleryJS.Data.Integrity | safeHTMLAttr }} crossorigin="anonymous"></script>
+  {{ end }}
+{{ end }}
+
+</body>
+</html>

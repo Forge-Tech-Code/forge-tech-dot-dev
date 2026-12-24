@@ -1,0 +1,3 @@
+{{- /* The theme's version opens every full address in a new tab, without rel="noopener". Links in the text stay in the same tab here. */ -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}

@@ -23,10 +23,11 @@ $dark-orange: #ff9100;
 $crayola: #ff5252;
 $awesome: #ff1744;
 $folly: #f50057;
+$goldenrod: #ccbb00;
 $admonition-background-opacity : 0.1;
 
 // Default dimmed value
-$dimmed-opacity: 0.6 !default;
+$dimmed-opacity: 0.8 !default;
 
 // Background color
 $html-background: $davys-grey !default;
@@ -59,7 +60,6 @@ $footnote-ref-background: $japanese-indigo !default;
 // Scroll to Top Default colors
 // Scroll to Top "Up arrow" color is defined as : $scrolltotop-arrow
 $scrolltotop-ring: $chinese-silver !default;
-$scrolltotop-circle: $arsenic !default;
 
 // Page Scrollbar
 $pagescrollbar-background: $japanese-indigo !default;
@@ -92,12 +92,13 @@ $btn-404-a-hover: $white !default;
 
 // Social Share links pane
 $share-links-background: $japanese-indigo !default;
+$share-links-border-color: $pine-green !default;
 $share-links-a: $css-grey !default;
 $share-links-a-hover-active-focus: $bright-grey !default;
 
 // Code block, Mermaid block color
-$pre-code: $bright-grey !default;
 $pre-code-background: transparent !default;
+$code-color: $bright-grey !default;
 $code-background:$arsenic !default;
 $syntax-background: $japanese-indigo !default;
 $pre-background: $japanese-indigo !default;
@@ -113,10 +114,15 @@ $site-header-background:$arsenic !default;
 
 // Mobile menu color
 $mobile-menu-background: $arsenic !default;
+$mobile-menu-border-color: $davys-grey !default;
 
 // Accessibility - Screen reader
 $screen-reader-text: $lapis-lazuli !default;
 $screen-reader-text-background: $anti-flash-white !default;
+
+// Featured Image (or Background Image) Copyright section
+$featured-image-text: $bright-grey !default;
+$featured-image-background: rgba($arsenic, 0.45) !default;
 
 // Image Gallery specific colours
 $gallery-item-box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !default; // Subtle shadow for depth.
@@ -141,6 +147,7 @@ $admonition-background: (
     "failure": rgba($crayola, $admonition-background-opacity),
     "danger": rgba($awesome, $admonition-background-opacity),
     "bug": rgba($folly, $admonition-background-opacity),
+    "summary": rgba($goldenrod, $admonition-background-opacity),
     ) !default;
 
 $admonition-color: (
@@ -152,4 +159,5 @@ $admonition-color: (
     "failure": $crayola,
     "danger": $awesome,
     "bug": $folly,
+    "summary": $goldenrod,
     ) !default;
