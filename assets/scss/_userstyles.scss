@@ -1,0 +1,179 @@
+// This site's own styles. The theme imports this file last, so it wins over the theme's rules.
+
+// ── Runtime theme tokens ────────────────────────────────────────────
+// Dark is the default (bare :root, also the no-JS fallback). The light
+// "paper" theme is opt-in via [data-theme="light"], set by the toggle.
+:root {
+  --bg: #1a1917;          // warm near-black page
+  --surface: #201f1c;     // header / raised surfaces
+  --text: #e8e4db;        // warm off-white ink
+  --text-muted: #9c968c;  // meta / secondary
+  --border: #33302b;      // hairline rules
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #faf9f6;          // warm paper
+  --surface: #faf9f6;
+  --text: #1f1d1b;        // near-black ink
+  --text-muted: #6f6a63;
+  --border: #e6e1d6;
+  color-scheme: light;
+}
+
+// The theme's _normalize.scss sets a line height on body too.
+html,
+body {
+  line-height: 1.7;
+}
+
+html {
+  letter-spacing: normal;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// Subtle typewriter voice: monospace on headings & branding, body stays sans.
+h1, h2, h3, h4, h5, h6,
+.site-branding a {
+  font-family: $display-fonts;
+  letter-spacing: -.01em;
+}
+
+#site-header {
+  box-shadow: 0 -1px 0 var(--border), 0 -6px 18px rgba(0, 0, 0, 0.12);
+}
+
+// Without an accentColor in config.toml, the theme's own import of this file
+// ends up on a comment line and is lost.
+@import "scrolltotop";
+
+// The icon is on the page twice, so scroll-to-top.html turns its ids into classes.
+.scroll-up .scroll {
+  .st-ring { fill: $scrolltotop-ring; }
+  .st-arrow { fill: $scrolltotop-arrow; }
+}
+
+// Homepage
+//
+#home-title {
+  font-family: $title-font;
+  font-weight: normal;
+  letter-spacing: -.04em;
+}
+
+#typewriter-container {
+  margin-top: .4em;
+}
+
+#home-subtitle {
+  font-size: .72em;
+  font-family: $display-fonts;
+  font-style: normal;
+  letter-spacing: .01em;
+  opacity: .85;
+}
+
+// Cards on the projects page
+//
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.8em 1.5em;
+  margin: 1.2em 0 2.5em;
+}
+
+.project {
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 .6em;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  a:hover img { border-color: $accent; }
+  p { margin: .2em 0 0; font-size: .9em; line-height: 1.5; }
+}
+
+// Language switcher, and the homepage links in the same style
+//
+.language-switcher,
+.home-nav {
+  display: inline-flex;
+  align-items: center;
+  font-family: $display-fonts;
+  font-size: .78em;
+  letter-spacing: .04em;
+
+  a,
+  .lang-current {
+    padding: 0 .12em;
+  }
+
+  a {
+    color: var(--text-muted);
+    opacity: .85;
+    &:hover { color: $accent; opacity: 1; }
+  }
+
+  .lang-current {
+    color: $accent;
+    font-weight: 600;
+  }
+
+  .lang-sep {
+    color: var(--border);
+    margin: 0 .18em;
+    user-select: none;
+  }
+}
+
+.home-nav { text-transform: lowercase; }
+
+.mobile-lang {
+  margin-top: .4em;
+  .language-switcher { font-size: 1em; }
+}
+
+// Theme (light/dark) toggle — icon swaps with the active theme
+#theme-toggle {
+  color: inherit;
+  line-height: 0;
+
+  svg { width: 1em; height: 1em; vertical-align: middle; }
+  .icon-sun { display: none; }
+  .icon-moon { display: inline; }
+}
+:root[data-theme="light"] #theme-toggle {
+  .icon-sun { display: inline; }
+  .icon-moon { display: none; }
+}
+
+#home-tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .4em 1.1em;
+  margin-top: 1.4em;
+  opacity: .85;
+
+  #theme-toggle { font-size: 1.15em; cursor: pointer; background: none; border: none; }
+}
+
+@media (max-width: 520px) {
+  // Keeps the links, languages and theme button on one line on a phone.
+  #home-tools {
+    column-gap: .5em;
+    .home-nav, .language-switcher { font-size: .62em; }
+    #theme-toggle { margin: 0; }
+  }
+}
